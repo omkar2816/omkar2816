@@ -1,5 +1,6 @@
 // Draws every card (light + dark) into profile/cards/ and writes README.md.
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { THEMES } from './lib/core.mjs';
@@ -22,11 +23,11 @@ const cards = [
   { id: 'header', build: header, alt: `${config.name} - ${config.role}, ${config.location}` },
   { id: 'about', build: about, alt: 'About me as a git log graph: ' + config.about.map((a) => `${a.message} (${a.date})`).join('; ') },
   { id: 'stack', build: stack, alt: 'Tech stack: ' + config.stack.map((s) => s.name).join(', ') },
-  { id: 'stats', build: stats, alt: `GitHub stats: ${data.totals.commits} commits, ${data.totals.pullRequests} pull requests, ${data.totals.issues} issues, ${data.totals.stars} stars, ${data.totals.repos} repositories${data.sample ? ' (sample data)' : ''}` },
-  { id: 'languages', build: languages, alt: 'Most used languages' + (data.sample ? ' (sample data)' : '') },
-  { id: 'streak', build: streak, alt: 'Contribution graph and streaks' + (data.sample ? ' (sample data)' : '') },
-  { id: 'reach', build: reach, alt: `Followers: ${data.totals.followers}, total stars: ${data.totals.stars}${data.sample ? ' (sample data)' : ''}` },
-  ...config.projects.slice(0, 2).map((p, i) => ({ id: `projects-${i + 1}`, build: (c, th) => projectsHalf(c, th, i), alt: `${p.name}: ${p.description} (Go to repo)` })),
+  { id: 'stats', dataDriven: true, build: stats, alt: `GitHub stats: ${data.totals.commits} commits, ${data.totals.pullRequests} pull requests, ${data.totals.issues} issues, ${data.totals.stars} stars, ${data.totals.repos} repositories${data.sample ? ' (sample data)' : ''}` },
+  { id: 'languages', dataDriven: true, build: languages, alt: 'Most used languages' + (data.sample ? ' (sample data)' : '') },
+  { id: 'streak', dataDriven: true, build: streak, alt: 'Contribution graph and streaks' + (data.sample ? ' (sample data)' : '') },
+  { id: 'reach', dataDriven: true, build: reach, alt: `Followers: ${data.totals.followers}, total stars: ${data.totals.stars}${data.sample ? ' (sample data)' : ''}` },
+  ...config.projects.slice(0, 2).map((p, i) => ({ id: `projects-${i + 1}`, dataDriven: true, build: (c, th) => projectsHalf(c, th, i), alt: `${p.name}: ${p.description} (Go to repo)` })),
   ...config.links.map((l, i) => ({ id: `link-${i + 1}`, build: (c, t) => linkCard(c, t, i), alt: `${l.label}: ${l.handle}` })),
   { id: 'explore', build: explore, alt: 'Explore other repos' },
   { id: 'work', build: work, alt: `${config.workTitle}: ${config.work[0].name} (${config.work[0].displayUrl}) - ${config.work[0].description}` },
@@ -34,14 +35,30 @@ const cards = [
   { id: 'tagline', build: tagline, alt: 'Tagline: ' + config.taglines.join(' / ') }
 ];
 
-await rm(outDir, { recursive: true, force: true });
 await mkdir(outDir, { recursive: true });
+const readmePath = join(root, 'README.md');
+const prevReadme = existsSync(readmePath) ? await readFile(readmePath, 'utf8') : '';
+const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+const force = process.argv.includes('--force');
+const expected = new Set();
 for (const card of cards) {
+  const names = Object.values(THEMES).map((t) => `${card.id}-${t.name}.svg`);
+  names.forEach((n) => expected.add(n));
+  const skip = card.dataDriven && data.sample && !force && names.every((n) => existsSync(join(outDir, n)));
+  if (skip) {
+    const m = prevReadme.match(new RegExp(`src="profile/cards/${card.id}-light\\.svg" alt="([^"]*)"`));
+    if (m) card.alt = unesc(m[1]);
+    console.log('kept', card.id, '(no local profile/data/github.json)');
+    continue;
+  }
   for (const theme of Object.values(THEMES)) {
     const svg = await card.build(ctx, theme);
     await writeFile(join(outDir, `${card.id}-${theme.name}.svg`), svg);
   }
   console.log('rendered', card.id);
+}
+for (const f of await readdir(outDir)) {
+  if (f.endsWith('.svg') && !expected.has(f)) await rm(join(outDir, f), { force: true });
 }
 
 // ---- README
