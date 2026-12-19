@@ -214,15 +214,15 @@ export async function tagline({ config }, theme) {
   return c.toString();
 }
 
-// ---------------------------------------------------------------- explore button
+// ---------------------------------------------------------------- explore (slim full-width row)
 export async function explore({ config }, theme) {
   const label = 'Explore other repos';
-  const c = new Card({ w: 380, h: 76, theme, T: 10, label: `${label} on GitHub (@${config.username})` });
-  c.add('<rect class="l3" x="1" y="1" width="378" height="74" rx="14"/>');
+  const c = new Card({ w: 1280, h: 76, theme, T: 10, label: `${label} on GitHub (@${config.username})` });
+  [2, 3, 4].forEach((lv, i) => c.add(c.square(40 + i * 18, 31, 14, `l${lv}`, { delay: i * 0.08, rx: 3.5 })));
+  c.text(106, 46, label, { size: 22, weight: 700, delay: 0.25, kind: 'slide' });
+  const handle = `github.com/${config.username}`;
+  c.text(1240 - 60, 45, handle, { size: 16, cls: 'mu', anchor: 'end', delay: 0.4, kind: 'slide' });
   const arrow = ['..#..', '...#.', '#####', '...#.', '..#..'];
-  const sz = 22 * 0.6 * label.length;
-  const x0 = (380 - (sz + 50)) / 2;
-  c.text(x0, 46, label, { size: 22, weight: 700, delay: 0.2, kind: 'slide', fill: '#FFFFFF' });
-  arrow.forEach((row, r) => [...row].forEach((v, k) => v === '#' && c.add(c.square(x0 + sz + 20 + k * 6, 28 + r * 6, 5, 'l0', { rx: 1, delay: 0.5 + (r + k) * 0.03, extra: ' fill="#FFFFFF"' }).replace('class="l0 ', 'class="'))));
+  arrow.forEach((row, r) => [...row].forEach((v, k) => v === '#' && c.add(c.square(1240 - 36 + k * 6, 24 + r * 6, 5, 'l3', { rx: 1.2, delay: 0.6 + (r + k) * 0.03 }))));
   return c.toString();
 }

@@ -15,7 +15,7 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" alt="Selected projects: DataLens-See-Explore-Understand - A data exploration app to see, explore and understand your data.; AI-Interviewer-Major-Project - An AI-powered interview platform for practising and evaluating interviews." width="100%"></picture></p>
 
-<p align="center"><a href="https://github.com/omkar2816?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/explore-dark.svg"><img src="profile/cards/explore-light.svg" alt="Explore other repos" width="320"></picture></a></p>
+<p align="center"><a href="https://github.com/omkar2816?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/explore-dark.svg"><img src="profile/cards/explore-light.svg" alt="Explore other repos" width="100%"></picture></a></p>
 
 <p align="center"><a href="https://www.linkedin.com/in/omkar-korgaonkar28/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" alt="LinkedIn: omkar-korgaonkar28" width="23%"></picture></a>
 <a href="https://leetcode.com/u/omkar2802/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" alt="LeetCode: omkar2802" width="23%"></picture></a>

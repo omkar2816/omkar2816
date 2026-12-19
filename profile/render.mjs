@@ -63,7 +63,7 @@ const md = [
   `<p align="center">${pic('streak', '100%')}</p>`,
   `<p align="center">${pic('reach', '100%')}</p>`,
   `<p align="center">${pic('projects', '100%')}</p>`,
-  `<p align="center">${pic('explore', '320', `https://github.com/${config.username}?tab=repositories`)}</p>`,
+  `<p align="center">${pic('explore', '100%', `https://github.com/${config.username}?tab=repositories`)}</p>`,
   `<p align="center">${config.links.map((l, i) => pic(`link-${i + 1}`, '23%', l.url)).join('\n')}</p>`,
   `<p align="center">${pic('footer', '100%')}</p>`,
   `<p align="center">${pic('tagline', '100%')}</p>`,

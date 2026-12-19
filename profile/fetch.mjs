@@ -72,7 +72,7 @@ const commitQuery =
     .join(' ') +
   ' } }';
 const commitData = (await gql(commitQuery, { login })).user;
-const commits = ranges.reduce((sum, _, i) => sum + commitData[`y${i}`].totalCommitContributions, 0);
+const commits = ranges.reduce((sum, _, i) => sum + commitData[`y${i}`].totalCommitContributions + commitData[`y${i}`].restrictedContributionsCount, 0);
 
 // 3. Owned public repos: stars and language sizes (paginated).
 let stars = 0;

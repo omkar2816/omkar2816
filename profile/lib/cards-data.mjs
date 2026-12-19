@@ -36,30 +36,29 @@ export async function stats({ data }, theme) {
 
 // ---------------------------------------------------------------- languages
 export async function languages({ data }, theme) {
-  const c = new Card({ w: 630, h: 404, theme, T: 11, label: 'Most used languages, one square per percent' });
+  const c = new Card({ w: 630, h: 404, theme, T: 11, label: 'Most used languages: ' + allocateLanguages(data.languages).map((p) => `${p.name} ${p.cells}%`).join(', ') });
   c.title('~/languages', { sample: data.sample });
   const parts = allocateLanguages(data.languages);
   const groupCls = ['l4', 'l3', 'l2', 'l1', 'l0'];
-  const gx = 40, gy = 84, pitch = 30, size = 27;
-  let idx = 0;
-  const legend = [];
+  const x0 = 40, W = 550;
+  // Stacked overview bar.
+  c.add(`<rect class="l0" x="${x0}" y="84" width="${W}" height="22" rx="7"/>`);
+  let cx = x0;
   parts.forEach((p, gi) => {
     const cls = p.other ? 'l0' : groupCls[gi];
-    const first = idx;
-    for (let k = 0; k < p.cells; k++, idx++) {
-      const col = idx % 10, row = Math.floor(idx / 10);
-      c.add(c.square(gx + col * pitch, gy + row * pitch, size, cls, { rx: 5, delay: 0.3 + idx * 0.03 }));
-    }
-    legend.push({ p, cls, delay: 0.3 + first * 0.03 });
+    const w = (p.cells / 100) * W;
+    if (w <= 0) return;
+    c.add(`<g class="${c.a('pop', 0.2 + gi * 0.12)}"><rect class="${cls}" x="${r1(cx)}" y="84" width="${r1(Math.max(2, w - 3))}" height="22" rx="7"/></g>`);
+    cx += w;
   });
-  // squares not covered (no language data) stay empty
-  for (; idx < 100; idx++) c.add(`<rect class="l0" x="${gx + (idx % 10) * pitch}" y="${gy + Math.floor(idx / 10) * pitch}" width="${size}" height="${size}" rx="5"/>`);
-  const lx = 372;
-  legend.forEach(({ p, cls, delay }, i) => {
-    const y = 112 + i * 52;
-    c.add(c.square(lx, y - 14, 18, cls === 'l0' ? 'l0 bd' : cls, { rx: 4, delay }));
-    c.text(lx + 30, y, p.name, { size: 17, weight: 700, delay: delay + 0.05, kind: 'slide' });
-    c.text(lx + 30, y + 22, `${p.cells}%`, { size: 14, cls: 'mu', delay: delay + 0.1, kind: 'slide' });
+  // One row per language: dot, name, percent, thin track.
+  parts.forEach((p, i) => {
+    const y = 156 + i * 46, cls = p.other ? 'l0 bd' : groupCls[i], d = 0.5 + i * 0.12;
+    c.add(c.square(x0, y - 12, 12, cls, { rx: 3.5, delay: d }));
+    c.text(x0 + 26, y, p.name, { size: 17, weight: 700, delay: d + 0.05, kind: 'slide' });
+    c.text(x0 + W, y, `${p.cells}%`, { size: 17, weight: 700, cls: 'mu', anchor: 'end', delay: d + 0.1, kind: 'slide' });
+    c.add(`<rect class="l0" x="${x0}" y="${y + 12}" width="${W}" height="6" rx="3"/>`);
+    if (p.cells > 0) c.add(`<g class="${c.a('pop', d + 0.15)}"><rect class="${p.other ? 'l1' : cls}" x="${x0}" y="${y + 12}" width="${r1(Math.max(5, (p.cells / 100) * W))}" height="6" rx="3"/></g>`);
   });
   return c.toString();
 }
