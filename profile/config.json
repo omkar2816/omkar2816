@@ -1,0 +1,155 @@
+{
+  "username": "omkar2816",
+  "name": "OMKAR",
+  "role": "Software Developer | Automation Engineer | Applied AI",
+  "location": "Mumbai, India",
+  "profileViews": 504,
+  "photo": {
+    "file": "profile/amber polygon-1mb.jpeg",
+    "crop": {
+      "left": 295,
+      "top": 110,
+      "size": 1450
+    },
+    "alt": "Pixel-grid portrait of Omkar"
+  },
+  "about": [
+    {
+      "message": "feat: building intelligent automation systems",
+      "date": "Present"
+    },
+    {
+      "message": "perf: engineered 150+ automation workflows",
+      "date": "2026"
+    },
+    {
+      "message": "feat: shipped full-stack e-commerce solutions",
+      "date": "2026"
+    },
+    {
+      "message": "feat: built an AI-powered interview platform",
+      "date": "2026"
+    },
+    {
+      "message": "feat: developed data-driven MERN applications",
+      "date": "2025"
+    },
+    {
+      "message": "init: started my engineering journey",
+      "date": "2022"
+    }
+  ],
+  "taglines": [
+    "Always Learning. Always Building",
+    "Code. Learn, Innovate, Repeat"
+  ],
+  "stack": [
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "React",
+      "icon": "react"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextdotjs"
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "tailwindcss"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs"
+    },
+    {
+      "name": "Express",
+      "icon": "express"
+    },
+    {
+      "name": "FastAPI",
+      "icon": "fastapi"
+    },
+    {
+      "name": "Prisma",
+      "icon": "prisma"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "mongodb"
+    },
+    {
+      "name": "Supabase",
+      "icon": "supabase"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "n8n",
+      "icon": "n8n"
+    },
+    {
+      "name": "Zapier",
+      "icon": "zapier"
+    }
+  ],
+  "projectsTitle": "Selected projects",
+  "projects": [
+    {
+      "name": "DataLens-See-Explore-Understand",
+      "url": "https://github.com/omkar2816/DataLens-See-Explore-Understand",
+      "description": "A data exploration app to see, explore and understand your data.",
+      "language": "Python",
+      "tags": [
+        "data",
+        "visualization"
+      ]
+    },
+    {
+      "name": "AI-Interviewer-Major-Project",
+      "url": "https://github.com/omkar2816/AI-Interviewer-Major-Project",
+      "description": "An AI-powered interview platform for practising and evaluating interviews.",
+      "language": "JavaScript",
+      "tags": [
+        "ai",
+        "interview"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "handle": "omkar-korgaonkar28",
+      "url": "https://www.linkedin.com/in/omkar-korgaonkar28/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "LeetCode",
+      "handle": "omkar2802",
+      "url": "https://leetcode.com/u/omkar2802/",
+      "icon": "leetcode"
+    },
+    {
+      "label": "Email",
+      "handle": "omkarkorgaonkar376",
+      "url": "mailto:omkarkorgaonkar376@gmail.com",
+      "icon": "gmail"
+    }
+  ]
+}
