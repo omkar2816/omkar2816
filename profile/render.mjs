@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { THEMES } from './lib/core.mjs';
 import { loadData } from './lib/data.mjs';
 import { loadFace } from './lib/face.mjs';
-import { header, about, stack, linkCard, footer, tagline, explore } from './lib/cards-static.mjs';
+import { header, about, stack, linkCard, footer, tagline, explore, work } from './lib/cards-static.mjs';
 import { stats, languages, streak, projects, projectsHalf, reach } from './lib/cards-data.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -29,6 +29,7 @@ const cards = [
   ...config.projects.slice(0, 2).map((p, i) => ({ id: `projects-${i + 1}`, build: (c, th) => projectsHalf(c, th, i), alt: `${p.name}: ${p.description} (Go to repo)` })),
   ...config.links.map((l, i) => ({ id: `link-${i + 1}`, build: (c, t) => linkCard(c, t, i), alt: `${l.label}: ${l.handle}` })),
   { id: 'explore', build: explore, alt: 'Explore other repos' },
+  { id: 'work', build: work, alt: `${config.workTitle}: ${config.work[0].name} (${config.work[0].displayUrl}) - ${config.work[0].description}` },
   { id: 'footer', build: footer, alt: 'git push origin main: Everything up-to-date' },
   { id: 'tagline', build: tagline, alt: 'Tagline: ' + config.taglines.join(' / ') }
 ];
@@ -64,6 +65,7 @@ const md = [
   `<p align="center">${pic('reach', '100%')}</p>`,
   `<p align="center">${config.projects.slice(0, 2).map((p, i) => pic(`projects-${i + 1}`, '50%', p.url)).join('')}</p>`,
   `<p align="center">${pic('explore', '100%', `https://github.com/${config.username}?tab=repositories`)}</p>`,
+  `<p align="center">${pic('work', '100%', config.work[0].url)}</p>`,
   `<p align="center">${config.links.map((l, i) => pic(`link-${i + 1}`, '23%', l.url)).join('\n')}</p>`,
   `<p align="center">${pic('footer', '100%')}</p>`,
   `<p align="center">${pic('tagline', '100%')}</p>`,

@@ -40,8 +40,8 @@
     }
   ],
   "taglines": [
-    "Always Learning. Always Building",
-    "Code. Learn, Innovate, Repeat"
+    "Always Learning. Always Building ⚡",
+    "Code. Learn, Innovate, Repeat ⚡"
   ],
   "stack": [
     {
@@ -109,7 +109,7 @@
       "icon": "zapier"
     }
   ],
-  "projectsTitle": "Selected projects",
+  "projectsTitle": "My Favourite Public Repos",
   "projects": [
     {
       "name": "DataLens-See-Explore-Understand",
@@ -129,6 +129,21 @@
       "tags": [
         "ai",
         "interview"
+      ]
+    }
+  ],
+  "workTitle": "Visit my work",
+  "work": [
+    {
+      "name": "Shivnanda Mangoes",
+      "badge": "LIVE · Freelance",
+      "url": "https://shivnanda-mangoes.com/",
+      "displayUrl": "shivnanda-mangoes.com",
+      "description": "Direct-to-consumer e-commerce platform for authentic GI-tagged Devgad Alphonso mangoes from the Konkan coast.",
+      "highlights": [
+        "Full-Stack",
+        "E-Commerce",
+        "Production"
       ]
     }
   ],

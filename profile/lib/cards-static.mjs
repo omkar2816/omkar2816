@@ -1,6 +1,6 @@
 // Cards that only depend on config: header, about, stack, links, footer.
 import { createHash } from 'node:crypto';
-import { Card, ramp, mix, rng, textWidth, iconMarkup, iconBrand, contrast, r1 } from './core.mjs';
+import { Card, ramp, mix, rng, textWidth, wrapText, iconMarkup, iconBrand, contrast, r1 } from './core.mjs';
 import { faceShades, FACE_N, FACE_SHADES } from './face.mjs';
 import { layoutText } from './font5x7.mjs';
 
@@ -194,18 +194,28 @@ export async function tagline({ config }, theme) {
   let css = `.ty{animation-duration:${T}s;animation-iteration-count:infinite;animation-timing-function:linear}`;
   const slot = T / config.taglines.length;
   config.taglines.forEach((phrase, pi) => {
-    const chars = [...phrase], n = chars.length;
+    const chars = [...phrase].filter((ch) => ch !== '\uFE0F'), n = chars.length;
     const start = pi * slot + 0.5, step = 0.07, typeEnd = start + n * step;
     const eraseStart = (pi + 1) * slot - 1.5, estep = 0.035, end = (pi + 1) * slot - 0.1;
     const t = chars.map((_, i) => start + i * step);
     const e = chars.map((_, i) => eraseStart + (n - 1 - i) * estep);
     const x0 = (1280 - n * cw) / 2, y = 78;
+    const boltFill = theme.name === 'light' ? '#F59E0B' : '#FACC15';
+    const boltStroke = theme.name === 'light' ? '#C2410C' : '#EA580C';
     chars.forEach((ch, i) => {
       if (ch === ' ') return;
       const name = `c${pi}_${i}`;
       css += kf(name, [[t[i], e[i]]]) + `.${name}{animation-name:${name}}`;
       const base = pi === 0 ? '' : ' style="opacity:0"';
-      c.add(c.text(x0 + i * cw, y, ch, { size: fs, weight: 700, push: false, cls: `tx ty ${name}` }).replace('<text ', `<text${base} `.replace('<text', '<text')));
+      if (ch === '⚡') {
+        c.add(
+          `<g class="ty ${name}"${base} transform="translate(${r1(x0 + i * cw - 4)} ${r1(y - fs + 3)}) scale(1.22)">` +
+            `<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="${boltFill}" stroke="${boltStroke}" stroke-width="1" stroke-linejoin="round"/>` +
+            `</g>`
+        );
+      } else {
+        c.add(c.text(x0 + i * cw, y, ch, { size: fs, weight: 700, push: false, cls: `tx ty ${name}` }).replace('<text ', `<text${base} `.replace('<text', '<text')));
+      }
     });
     // block cursor: visible at the position where the next character will land
     for (let p = 0; p <= n; p++) {
@@ -234,6 +244,70 @@ export async function explore({ config }, theme) {
   c.text(1240 - 60, 45, handle, { size: 16, cls: 'mu', anchor: 'end', delay: 0.4, kind: 'slide' });
   const arrow = ['..#..', '...#.', '#####', '...#.', '..#..'];
   arrow.forEach((row, r) => [...row].forEach((v, k) => v === '#' && c.add(c.square(1240 - 36 + k * 6, 24 + r * 6, 5, 'l3', { rx: 1.2, delay: 0.6 + (r + k) * 0.03 }))));
+  return c.toString();
+}
+
+// ---------------------------------------------------------------- work (live freelance showcase)
+export async function work({ config }, theme) {
+  const w = config.work[0];
+  const c = new Card({ w: 1280, h: 274, theme, T: 10, label: `${config.workTitle}: ${w.name} (${w.displayUrl})` });
+  // Header row matching the projects card.
+  [2, 3, 4].forEach((lv, i) => c.add(c.square(40 + i * 18, 40, 14, `l${lv}`, { delay: i * 0.08, rx: 3.5 })));
+  c.text(106, 54, config.workTitle, { size: 28, weight: 700, delay: 0.25, kind: 'slide' });
+  const rand = rng(19), n = 26, weights = [0.3, 0.25, 0.2, 0.15, 0.1];
+  for (let i = 0; i < n; i++) {
+    let t = rand(), l = 0;
+    while (l < 4 && t > weights[l]) { t -= weights[l]; l++; }
+    c.add(c.square(1240 - n * 20 + 6 + i * 20, 38, 16, `l${l}`, { rx: 3.5, delay: 0.3 + i * 0.05 }));
+  }
+
+  // Inner panel.
+  c.add(`<g class="${c.a('pop', 0.35)}"><rect class="l0 bd" x="40" y="90" width="1200" height="152" rx="12"/></g>`);
+
+  // Left pixel-globe icon tile.
+  c.add(`<g class="${c.a('pop', 0.45)}"><rect x="68" y="126" width="80" height="80" rx="12" fill="${theme.card}" stroke="${theme.border}" stroke-width="1"/></g>`);
+  const globe = ['..###..', '.#.#.#.', '#######', '#..#..#', '#######', '.#.#.#.', '..###..'];
+  const ps = 7, gx0 = 84.25, gy0 = 142.25;
+  globe.forEach((row, r) =>
+    [...row].forEach((v, k) => {
+      if (v !== '#') return;
+      const lv = 2 + Math.min(2, Math.floor((r + k) / 4));
+      c.add(c.square(gx0 + k * ps, gy0 + r * ps, 5.5, `l${lv}`, { rx: 1.4, delay: 0.55 + (r + k) * 0.04 }));
+    })
+  );
+
+  // Center info column.
+  const tx = 176;
+  c.text(tx, 134, w.name, { size: 24, weight: 700, delay: 0.5, kind: 'slide' });
+  const px0 = tx + textWidth(w.name, 24) + 18;
+  const pillW = textWidth(w.badge, 12) + 34;
+  c.add(`<g class="${c.a('pop', 0.6)}"><rect x="${r1(px0)}" y="115" width="${r1(pillW)}" height="24" rx="7" fill="#22C55E" fill-opacity="${theme.name === 'light' ? 0.12 : 0.15}" stroke="#22C55E" stroke-opacity=".55" stroke-width="1"/></g>`);
+  c.add(`<rect class="${c.a('pop', 0.65)}" x="${r1(px0 + 10)}" y="123" width="8" height="8" rx="2.5" fill="#22C55E"/>`);
+  c.text(px0 + 24, 131, w.badge, { size: 12, weight: 700, delay: 0.65, kind: 'slide', fill: theme.name === 'light' ? '#15803D' : '#4ADE80' });
+
+  wrapText(w.description, 68, 2).forEach((line, k) =>
+    c.text(tx, 166 + k * 23, line, { size: 15, cls: 'mu', delay: 0.6 + k * 0.1, kind: 'slide' })
+  );
+
+  let hx = tx;
+  w.highlights.forEach((tag, k) => {
+    const hw = textWidth(tag, 13) + 22;
+    c.add(`<g class="${c.a('pop', 0.75 + k * 0.08)}"><rect x="${r1(hx)}" y="200" width="${r1(hw)}" height="26" rx="7" fill="${theme.card}" stroke="${theme.border}" stroke-width="1"/></g>`);
+    c.text(hx + hw / 2, 217, tag, { size: 13, cls: 'mu', anchor: 'middle', delay: 0.8 + k * 0.08 });
+    hx += hw + 10;
+  });
+
+  // Right CTA column.
+  [2, 3, 4].forEach((lv, k) => c.add(c.square(1240 - 90 + k * 22, 112, 16, `l${lv}`, { rx: 4, delay: 0.55 + k * 0.1 })));
+  const label = 'Visit live site', fz = 14, bwid = textWidth(label, fz) + 62, bhei = 36, bx = 1212 - bwid, byy = 152;
+  const ac = theme.levels[3], tc = theme.levels[4];
+  c.add(`<g class="${c.a('pop', 0.85)}"><rect x="${r1(bx)}" y="${byy}" width="${r1(bwid)}" height="${bhei}" rx="9" fill="${ac}" fill-opacity="${theme.name === 'light' ? 0.12 : 0.16}" stroke="${ac}" stroke-opacity=".75" stroke-width="1.3"/></g>`);
+  c.text(bx + 16, byy + 23, label, { size: fz, weight: 700, delay: 0.9, kind: 'slide', fill: tc });
+  ['..#..', '...#.', '#####', '...#.', '..#..'].forEach((row, r) =>
+    [...row].forEach((v, k) => v === '#' && c.add(c.square(bx + bwid - 32 + k * 3.6, byy + 10 + r * 3.6, 3, 'l3', { rx: 0.8, delay: 0.95 + (r + k) * 0.03, extra: ` fill="${ac}"` }).replace('class="l3 ', 'class="')))
+  );
+  c.text(1212, 216, w.displayUrl, { size: 13, cls: 'mu', anchor: 'end', delay: 0.95, kind: 'slide' });
+
   return c.toString();
 }
 

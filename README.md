@@ -6,7 +6,7 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" alt="Tech stack: Python, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, Express, FastAPI, Prisma, PostgreSQL, MongoDB, Supabase, Docker, n8n, Zapier" width="100%"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats: 515 commits, 0 pull requests, 0 issues, 0 stars, 13 repositories" width="49%"></picture>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats: 331 commits, 0 pull requests, 0 issues, 0 stars, 13 repositories" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Most used languages" width="49%"></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribution graph and streaks" width="100%"></picture></p>
@@ -17,11 +17,13 @@
 
 <p align="center"><a href="https://github.com/omkar2816?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/explore-dark.svg"><img src="profile/cards/explore-light.svg" alt="Explore other repos" width="100%"></picture></a></p>
 
+<p align="center"><a href="https://shivnanda-mangoes.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/work-dark.svg"><img src="profile/cards/work-light.svg" alt="Visit my work: Shivnanda Mangoes (shivnanda-mangoes.com) - Direct-to-consumer e-commerce platform for authentic GI-tagged Devgad Alphonso mangoes from the Konkan coast." width="100%"></picture></a></p>
+
 <p align="center"><a href="https://www.linkedin.com/in/omkar-korgaonkar28/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" alt="LinkedIn: omkar-korgaonkar28" width="23%"></picture></a>
 <a href="https://leetcode.com/u/omkar2802/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" alt="LeetCode: omkar2802" width="23%"></picture></a>
 <a href="mailto:omkarkorgaonkar376@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" alt="Email: omkarkorgaonkar376" width="23%"></picture></a></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" alt="git push origin main: Everything up-to-date" width="100%"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tagline-dark.svg"><img src="profile/cards/tagline-light.svg" alt="Tagline: Always Learning. Always Building / Code. Learn, Innovate, Repeat" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tagline-dark.svg"><img src="profile/cards/tagline-light.svg" alt="Tagline: Always Learning. Always Building ⚡ / Code. Learn, Innovate, Repeat ⚡" width="100%"></picture></p>
 
