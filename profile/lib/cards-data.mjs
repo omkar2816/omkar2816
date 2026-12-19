@@ -142,7 +142,7 @@ function projectLangs(p, data) {
 // One card: heading row plus one panel per project, so it reads as a single container.
 export async function projects({ config, data }, theme) {
   const list = config.projects;
-  const c = new Card({ w: 1280, h: 324, theme, T: 10, label: `${config.projectsTitle}: ` + list.map((p) => p.name).join(', ') });
+  const c = new Card({ w: 1280, h: 372, theme, T: 10, label: `${config.projectsTitle}: ` + list.map((p) => p.name).join(', ') });
   [2, 3, 4].forEach((lv, i) => c.add(c.square(40 + i * 18, 40, 14, `l${lv}`, { delay: i * 0.08, rx: 3.5 })));
   c.text(106, 54, config.projectsTitle, { size: 28, weight: 700, delay: 0.25, kind: 'slide' });
   const rand = rng(7), n = 26, w = [0.3, 0.25, 0.2, 0.15, 0.1];
@@ -151,7 +151,7 @@ export async function projects({ config, data }, theme) {
     while (l < 4 && t > w[l]) { t -= w[l]; l++; }
     c.add(c.square(1240 - n * 20 + 6 + i * 20, 38, 16, `l${l}`, { rx: 3.5, delay: 0.3 + i * 0.05 }));
   }
-  const bw = list.length > 1 ? 590 : 1200, by = 92, bh = 192;
+  const bw = list.length > 1 ? 590 : 1200, by = 92, bh = 248;
   list.forEach((p, i) => {
     const x = 40 + i * 610, d0 = 0.4 + i * 0.3;
     c.add(`<g class="${c.a('pop', d0)}"><rect class="l0 bd" x="${x}" y="${by}" width="${bw}" height="${bh}" rx="12"/></g>`);
@@ -174,6 +174,13 @@ export async function projects({ config, data }, theme) {
       c.text(lx + 17, barY + 38, label, { size: 14, weight: 700, delay: d0 + 0.65 + k * 0.08, kind: 'slide' });
       lx += 17 + textWidth(label, 14) + 22;
     });
+    {
+      const label = 'Go to repo', fz = 14, bwid = textWidth(label, fz) + 62, bhei = 32, bx = x + 28, byy = by + bh - 28 - bhei;
+      const ac = theme.levels[3], tc = theme.name === 'light' ? theme.levels[4] : theme.levels[4];
+      c.add(`<g class="${c.a('pop', d0 + 0.9)}"><rect x="${bx}" y="${byy}" width="${r1(bwid)}" height="${bhei}" rx="9" fill="${ac}" fill-opacity="${theme.name === 'light' ? 0.12 : 0.16}" stroke="${ac}" stroke-opacity=".75" stroke-width="1.3"/></g>`);
+      c.text(bx + 16, byy + 21, label, { size: fz, weight: 700, delay: d0 + 0.95, kind: 'slide', fill: tc });
+      ['..#..', '...#.', '#####', '...#.', '..#..'].forEach((row, r) => [...row].forEach((v, k) => v === '#' && c.add(c.square(bx + bwid - 32 + k * 3.6, byy + 8 + r * 3.6, 3, 'l3', { rx: 0.8, delay: d0 + 1.0 + (r + k) * 0.03, extra: ` fill="${ac}"` }).replace('class="l3 ', 'class="'))));
+    }
     [2, 3, 4].forEach((lv, k) => c.add(c.square(x + bw - 90 + k * 22, by + 24, 16, `l${lv}`, { rx: 4, delay: d0 + 0.2 + k * 0.1 })));
   });
   return c.toString();
@@ -190,4 +197,11 @@ export async function reach({ data, config }, theme) {
     [2, 3, 4].forEach((lv, k) => c.add(c.square(x + 386 - 90 + k * 22, y + 24, 16, `l${lv}`, { rx: 4, delay: 0.8 + i * 0.3 + k * 0.1 })));
   });
   return c.toString();
+}
+
+/** Left/right half of the projects container; each half links to its own repo. */
+export async function projectsHalf(ctx, theme, i) {
+  const svg = await projects(ctx, theme);
+  const m = /width="1280" height="(\d+)" viewBox="0 0 1280 \d+"/.exec(svg);
+  return svg.replace(m[0], `width="640" height="${m[1]}" viewBox="${i * 640} 0 640 ${m[1]}"`);
 }

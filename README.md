@@ -13,10 +13,7 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/reach-dark.svg"><img src="profile/cards/reach-light.svg" alt="Followers: 13, total stars: 0" width="100%"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" alt="Selected projects: DataLens-See-Explore-Understand - A data exploration app to see, explore and understand your data.; AI-Interviewer-Major-Project - An AI-powered interview platform for practising and evaluating interviews." width="100%"></picture></p>
-
-<p align="center"><a href="https://github.com/omkar2816/DataLens-See-Explore-Understand"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/repo-1-dark.svg"><img src="profile/cards/repo-1-light.svg" alt="Go to repo: DataLens-See-Explore-Understand" width="250"></picture></a>
-<a href="https://github.com/omkar2816/AI-Interviewer-Major-Project"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/repo-2-dark.svg"><img src="profile/cards/repo-2-light.svg" alt="Go to repo: AI-Interviewer-Major-Project" width="250"></picture></a></p>
+<p align="center"><a href="https://github.com/omkar2816/DataLens-See-Explore-Understand"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-1-dark.svg"><img src="profile/cards/projects-1-light.svg" alt="DataLens-See-Explore-Understand: A data exploration app to see, explore and understand your data. (Go to repo)" width="50%"></picture></a><a href="https://github.com/omkar2816/AI-Interviewer-Major-Project"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-2-dark.svg"><img src="profile/cards/projects-2-light.svg" alt="AI-Interviewer-Major-Project: An AI-powered interview platform for practising and evaluating interviews. (Go to repo)" width="50%"></picture></a></p>
 
 <p align="center"><a href="https://github.com/omkar2816?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/explore-dark.svg"><img src="profile/cards/explore-light.svg" alt="Explore other repos" width="100%"></picture></a></p>
 
