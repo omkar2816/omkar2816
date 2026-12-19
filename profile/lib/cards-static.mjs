@@ -1,6 +1,6 @@
 // Cards that only depend on config: header, about, stack, links, footer.
 import { createHash } from 'node:crypto';
-import { Card, ramp, rng, textWidth, iconMarkup, iconBrand, contrast, r1 } from './core.mjs';
+import { Card, ramp, mix, rng, textWidth, iconMarkup, iconBrand, contrast, r1 } from './core.mjs';
 import { faceShades, FACE_N, FACE_SHADES } from './face.mjs';
 import { layoutText } from './font5x7.mjs';
 
@@ -43,12 +43,16 @@ export async function header({ config, face }, theme) {
     }
   }
   const litStart = 2.7, litSpan = 1.7;
+  // Name squares: gradient from amber through orange to ember red, a touch brighter on the top rows.
+  const stops = theme.name === 'light' ? ['#D97706', '#C2410C', '#9A1B1B'] : ['#FDE047', '#F97316', '#E0361F'];
+  const gradAt = (f) => (f < 0.5 ? mix(stops[0], stops[1], f * 2) : mix(stops[1], stops[2], (f - 0.5) * 2));
   for (const [key] of lit) {
     const [col, r] = key.split(',').map(Number);
     const frac = (col - c0) / Math.max(1, name.cols - 1);
-    const cls = theme.name === 'light' ? 'l4' : 'l3'; // deeper tone than the noise
-    c.add(c.square(gx + col * gp, gy + r * gp, gs, cls, { rx: 3.2, delay: litStart + frac * litSpan + r * 0.02 }));
+    const shade = theme.name === 'light' ? mix(gradAt(frac), '#000000', (r / 6) * 0.12) : mix(gradAt(frac), '#FFFFFF', (1 - r / 6) * 0.14);
+    c.add(c.square(gx + col * gp, gy + r * gp, gs, 'l3', { rx: 3.2, delay: litStart + frac * litSpan + r * 0.02, extra: ` fill="${shade}"` }).replace('class="l3 ', 'class="'));
   }
+
   const glintStart = litStart + litSpan + 0.5;
   for (const [key] of lit) {
     const [col, r] = key.split(',').map(Number);
@@ -155,11 +159,11 @@ export async function footer({ config }, theme) {
   const fs = 26, cw = fs * 0.6;
   [...cmd].forEach((ch, i) => {
     if (ch === ' ') return;
-    c.text(40 + i * cw, 66, ch, { size: fs, weight: 700, cls: i === 0 ? 'mu' : 'tx', delay: 0.3 + i * 0.05, kind: 'fade' });
+    c.text((1280 - cmd.length * cw) / 2 + i * cw, 66, ch, { size: fs, weight: 700, cls: i === 0 ? 'mu' : 'tx', delay: 0.3 + i * 0.05, kind: 'fade' });
   });
   // Pixel heart on the left, message on the right.
   const heart = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'];
-  const ps = 17, hx = 40, hy = 92;
+  const ps = 17, msgW = 37 * 12, gap = 40, hx = Math.round((1280 - (7 * ps + gap + msgW)) / 2), hy = 92;
   heart.forEach((row, r) =>
     [...row].forEach((v, k) => {
       if (v !== '#') return;
@@ -167,7 +171,7 @@ export async function footer({ config }, theme) {
       c.add(c.square(hx + k * ps, hy + r * ps, ps - 3.5, `l${lv}`, { rx: 3, delay: 0.9 + (r * 7 + k) * 0.04 }));
     })
   );
-  const tx = hx + 7 * ps + 40;
+  const tx = hx + 7 * ps + gap;
   c.text(tx, 124, 'Thanks for stopping by.', { size: 28, weight: 700, delay: 1.6, kind: 'slide' });
   c.text(tx, 160, "Let's build something great together.", { size: 20, cls: 'mu', delay: 1.9, kind: 'slide' });
   c.add(c.square(tx, 178, 10, 'l3', { delay: 2.3, rx: 2.5 }));

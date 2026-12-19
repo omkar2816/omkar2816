@@ -36,29 +36,34 @@ export async function stats({ data }, theme) {
 
 // ---------------------------------------------------------------- languages
 export async function languages({ data }, theme) {
-  const c = new Card({ w: 630, h: 404, theme, T: 11, label: 'Most used languages: ' + allocateLanguages(data.languages).map((p) => `${p.name} ${p.cells}%`).join(', ') });
-  c.title('~/languages', { sample: data.sample });
   const parts = allocateLanguages(data.languages);
-  const groupCls = ['l4', 'l3', 'l2', 'l1', 'l0'];
-  const x0 = 40, W = 550;
-  // Stacked overview bar.
-  c.add(`<rect class="l0" x="${x0}" y="84" width="${W}" height="22" rx="7"/>`);
-  let cx = x0;
-  parts.forEach((p, gi) => {
-    const cls = p.other ? 'l0' : groupCls[gi];
-    const w = (p.cells / 100) * W;
-    if (w <= 0) return;
-    c.add(`<g class="${c.a('pop', 0.2 + gi * 0.12)}"><rect class="${cls}" x="${r1(cx)}" y="84" width="${r1(Math.max(2, w - 3))}" height="22" rx="7"/></g>`);
-    cx += w;
-  });
-  // One row per language: dot, name, percent, thin track.
+  const c = new Card({ w: 630, h: 404, theme, T: 11, label: 'Most used languages: ' + parts.map((p) => `${p.name} ${p.cells}%`).join(', ') });
+  c.title('~/languages', { sample: data.sample });
+  const colorOf = (p, i) => (p.other ? theme.muted : theme.levels[4 - Math.min(i, 3)]);
+  // Donut.
+  const cx = 168, cy = 232, r = 100, sw = 34, C = 2 * Math.PI * r, gap = 5;
+  c.add(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" class="bd" stroke-width="${sw}" stroke-opacity=".55"/>`);
+  let acc = 0;
   parts.forEach((p, i) => {
-    const y = 156 + i * 46, cls = p.other ? 'l0 bd' : groupCls[i], d = 0.5 + i * 0.12;
-    c.add(c.square(x0, y - 12, 12, cls, { rx: 3.5, delay: d }));
-    c.text(x0 + 26, y, p.name, { size: 17, weight: 700, delay: d + 0.05, kind: 'slide' });
-    c.text(x0 + W, y, `${p.cells}%`, { size: 17, weight: 700, cls: 'mu', anchor: 'end', delay: d + 0.1, kind: 'slide' });
-    c.add(`<rect class="l0" x="${x0}" y="${y + 12}" width="${W}" height="6" rx="3"/>`);
-    if (p.cells > 0) c.add(`<g class="${c.a('pop', d + 0.15)}"><rect class="${p.other ? 'l1' : cls}" x="${x0}" y="${y + 12}" width="${r1(Math.max(5, (p.cells / 100) * W))}" height="6" rx="3"/></g>`);
+    const len = (p.cells / 100) * C;
+    if (len <= 0) return;
+    const dash = Math.max(2, len - gap);
+    c.add(`<g class="${c.a('fade', 0.2 + i * 0.18)}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colorOf(p, i)}" stroke-width="${sw}"${p.other ? ' stroke-opacity=".6"' : ''} stroke-dasharray="${r1(dash)} ${r1(C - dash)}" stroke-dashoffset="${r1(-acc)}" transform="rotate(-90 ${cx} ${cy})"/></g>`);
+    acc += len;
+  });
+  const top = parts[0];
+  if (top) {
+    c.text(cx, cy + 8, `${top.cells}%`, { size: 38, weight: 700, anchor: 'middle', delay: 0.9 });
+    c.text(cx, cy + 36, top.name, { size: 15, cls: 'mu', anchor: 'middle', delay: 1.0 });
+  }
+  // Legend.
+  const lx = 340, ly0 = 128, pitch = 50;
+  parts.forEach((p, i) => {
+    const y = ly0 + i * pitch, d = 0.5 + i * 0.12, col = colorOf(p, i);
+    c.add(c.square(lx, y - 13, 14, 'l3', { rx: 4, delay: d, extra: ` fill="${col}"${p.other ? ' fill-opacity=".6"' : ''}` }).replace('class="l3 ', 'class="'));
+    c.text(lx + 28, y, p.name, { size: 18, weight: 700, delay: d + 0.05, kind: 'slide' });
+    c.text(590, y, `${p.cells}%`, { size: 18, weight: 700, cls: 'mu', anchor: 'end', delay: d + 0.1, kind: 'slide' });
+    if (i < parts.length - 1) c.add(`<rect class="bd" x="${lx}" y="${y + 20}" width="${590 - lx}" height="1" fill="none" stroke-opacity=".6"/>`);
   });
   return c.toString();
 }
