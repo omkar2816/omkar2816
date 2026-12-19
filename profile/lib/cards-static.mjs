@@ -150,22 +150,28 @@ export async function linkCard({ config }, theme, i) {
 
 // ---------------------------------------------------------------- footer
 export async function footer({ config }, theme) {
-  const c = new Card({ w: 1280, h: 210, theme, T: 12, label: 'git push origin main: Everything up-to-date' });
-  const cmd = '$ git push origin main';
+  const c = new Card({ w: 1280, h: 210, theme, T: 12, label: 'Thanks for stopping by. Let\'s build something great together.' });
+  const cmd = '$ cat thanks.txt';
   const fs = 26, cw = fs * 0.6;
   [...cmd].forEach((ch, i) => {
     if (ch === ' ') return;
     c.text(40 + i * cw, 66, ch, { size: fs, weight: 700, cls: i === 0 ? 'mu' : 'tx', delay: 0.3 + i * 0.05, kind: 'fade' });
   });
-  const n = 40, size = 24, gap = 6;
-  const colors = ramp(theme.levels.slice(1), n);
-  for (let i = 0; i < n; i++) {
-    const x = 40 + i * (size + gap);
-    c.add(c.square(x, 100, size, 'l0', { rx: 4 }));
-    c.add(c.square(x, 100, size, 'l0', { rx: 4, extra: ` fill="${colors[i]}"`, delay: 1.7 + i * 0.06 }).replace('class="l0 ', 'class="'));
-  }
-  c.add(c.square(40, 160, 14, 'l3', { delay: 4.4, rx: 3 }));
-  c.text(66, 173, 'Everything up-to-date', { size: 22, weight: 700, delay: 4.5, kind: 'slide' });
+  // Pixel heart on the left, message on the right.
+  const heart = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'];
+  const ps = 17, hx = 40, hy = 92;
+  heart.forEach((row, r) =>
+    [...row].forEach((v, k) => {
+      if (v !== '#') return;
+      const lv = 2 + Math.min(2, Math.floor((r + k) / 5));
+      c.add(c.square(hx + k * ps, hy + r * ps, ps - 3.5, `l${lv}`, { rx: 3, delay: 0.9 + (r * 7 + k) * 0.04 }));
+    })
+  );
+  const tx = hx + 7 * ps + 40;
+  c.text(tx, 124, 'Thanks for stopping by.', { size: 28, weight: 700, delay: 1.6, kind: 'slide' });
+  c.text(tx, 160, "Let's build something great together.", { size: 20, cls: 'mu', delay: 1.9, kind: 'slide' });
+  c.add(c.square(tx, 178, 10, 'l3', { delay: 2.3, rx: 2.5 }));
+  c.text(tx + 20, 188, 'Open to new opportunities', { size: 15, cls: 'mu', delay: 2.4, kind: 'slide' });
   return c.toString();
 }
 
@@ -224,5 +230,17 @@ export async function explore({ config }, theme) {
   c.text(1240 - 60, 45, handle, { size: 16, cls: 'mu', anchor: 'end', delay: 0.4, kind: 'slide' });
   const arrow = ['..#..', '...#.', '#####', '...#.', '..#..'];
   arrow.forEach((row, r) => [...row].forEach((v, k) => v === '#' && c.add(c.square(1240 - 36 + k * 6, 24 + r * 6, 5, 'l3', { rx: 1.2, delay: 0.6 + (r + k) * 0.03 }))));
+  return c.toString();
+}
+
+// ---------------------------------------------------------------- "Go to repo" button (one per project)
+export async function repoButton({ config }, theme, i) {
+  const p = config.projects[i];
+  const label = 'Go to repo';
+  const c = new Card({ w: 250, h: 60, theme, T: 10, label: `Go to repo: ${p.name}` });
+  const x0 = 34;
+  c.text(x0, 38, label, { size: 20, weight: 700, delay: 0.1, kind: 'slide' });
+  const arrow = ['..#..', '...#.', '#####', '...#.', '..#..'];
+  arrow.forEach((row, r) => [...row].forEach((v, k) => v === '#' && c.add(c.square(x0 + label.length * 12 + 18 + k * 6, 15 + r * 6, 5, 'l3', { rx: 1.2, delay: 0.3 + (r + k) * 0.03 }))));
   return c.toString();
 }

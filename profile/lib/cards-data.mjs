@@ -142,7 +142,7 @@ function projectLangs(p, data) {
 // One card: heading row plus one panel per project, so it reads as a single container.
 export async function projects({ config, data }, theme) {
   const list = config.projects;
-  const c = new Card({ w: 1280, h: 348, theme, T: 10, label: `${config.projectsTitle}: ` + list.map((p) => p.name).join(', ') });
+  const c = new Card({ w: 1280, h: 324, theme, T: 10, label: `${config.projectsTitle}: ` + list.map((p) => p.name).join(', ') });
   [2, 3, 4].forEach((lv, i) => c.add(c.square(40 + i * 18, 40, 14, `l${lv}`, { delay: i * 0.08, rx: 3.5 })));
   c.text(106, 54, config.projectsTitle, { size: 28, weight: 700, delay: 0.25, kind: 'slide' });
   const rand = rng(7), n = 26, w = [0.3, 0.25, 0.2, 0.15, 0.1];
@@ -151,7 +151,7 @@ export async function projects({ config, data }, theme) {
     while (l < 4 && t > w[l]) { t -= w[l]; l++; }
     c.add(c.square(1240 - n * 20 + 6 + i * 20, 38, 16, `l${l}`, { rx: 3.5, delay: 0.3 + i * 0.05 }));
   }
-  const bw = list.length > 1 ? 590 : 1200, by = 92, bh = 228;
+  const bw = list.length > 1 ? 590 : 1200, by = 92, bh = 192;
   list.forEach((p, i) => {
     const x = 40 + i * 610, d0 = 0.4 + i * 0.3;
     c.add(`<g class="${c.a('pop', d0)}"><rect class="l0 bd" x="${x}" y="${by}" width="${bw}" height="${bh}" rx="12"/></g>`);
@@ -173,13 +173,6 @@ export async function projects({ config, data }, theme) {
       c.add(c.square(lx, barY + 28, 11, 'l3', { rx: 3, delay: d0 + 0.6 + k * 0.08, extra: ` fill="${l.col}"` }).replace('class="l3 ', 'class="'));
       c.text(lx + 17, barY + 38, label, { size: 14, weight: 700, delay: d0 + 0.65 + k * 0.08, kind: 'slide' });
       lx += 17 + textWidth(label, 14) + 22;
-    });
-    let tx = barX;
-    p.tags.forEach((tag, k) => {
-      const tw = textWidth(tag, 13) + 22;
-      c.add(`<g class="${c.a('pop', d0 + 0.9 + k * 0.12)}"><rect class="l0 bd" x="${r1(tx)}" y="${by + bh - 44}" width="${r1(tw)}" height="28" rx="7"/></g>`);
-      c.text(tx + tw / 2, by + bh - 25, tag, { size: 13, anchor: 'middle', delay: d0 + 0.95 + k * 0.12 });
-      tx += tw + 10;
     });
     [2, 3, 4].forEach((lv, k) => c.add(c.square(x + bw - 90 + k * 22, by + 24, 16, `l${lv}`, { rx: 4, delay: d0 + 0.2 + k * 0.1 })));
   });

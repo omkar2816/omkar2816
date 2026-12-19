@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { THEMES } from './lib/core.mjs';
 import { loadData } from './lib/data.mjs';
 import { loadFace } from './lib/face.mjs';
-import { header, about, stack, linkCard, footer, tagline, explore } from './lib/cards-static.mjs';
+import { header, about, stack, linkCard, footer, tagline, explore, repoButton } from './lib/cards-static.mjs';
 import { stats, languages, streak, projects, reach } from './lib/cards-data.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -28,6 +28,7 @@ const cards = [
   { id: 'reach', build: reach, alt: `Followers: ${data.totals.followers}, total stars: ${data.totals.stars}${data.sample ? ' (sample data)' : ''}` },
   { id: 'projects', build: projects, alt: config.projectsTitle + ': ' + config.projects.map((p) => p.name + ' - ' + p.description).join('; ') },
   ...config.links.map((l, i) => ({ id: `link-${i + 1}`, build: (c, t) => linkCard(c, t, i), alt: `${l.label}: ${l.handle}` })),
+  ...config.projects.map((p, i) => ({ id: `repo-${i + 1}`, build: (c, th) => repoButton(c, th, i), alt: `Go to repo: ${p.name}` })),
   { id: 'explore', build: explore, alt: 'Explore other repos' },
   { id: 'footer', build: footer, alt: 'git push origin main: Everything up-to-date' },
   { id: 'tagline', build: tagline, alt: 'Tagline: ' + config.taglines.join(' / ') }
@@ -63,6 +64,7 @@ const md = [
   `<p align="center">${pic('streak', '100%')}</p>`,
   `<p align="center">${pic('reach', '100%')}</p>`,
   `<p align="center">${pic('projects', '100%')}</p>`,
+  `<p align="center">${config.projects.map((p, i) => pic(`repo-${i + 1}`, '250', p.url)).join('\n')}</p>`,
   `<p align="center">${pic('explore', '100%', `https://github.com/${config.username}?tab=repositories`)}</p>`,
   `<p align="center">${config.links.map((l, i) => pic(`link-${i + 1}`, '23%', l.url)).join('\n')}</p>`,
   `<p align="center">${pic('footer', '100%')}</p>`,
