@@ -156,14 +156,14 @@ export async function linkCard({ config }, theme, i) {
 export async function footer({ config }, theme) {
   const c = new Card({ w: 1280, h: 210, theme, T: 12, label: 'Thanks for stopping by. Let\'s build something great together.' });
   const cmd = '$ cat thanks.txt';
-  const fs = 26, cw = fs * 0.6;
+  const fs = 18, cw = fs * 0.6;
   [...cmd].forEach((ch, i) => {
     if (ch === ' ') return;
-    c.text((1280 - cmd.length * cw) / 2 + i * cw, 66, ch, { size: fs, weight: 700, cls: i === 0 ? 'mu' : 'tx', delay: 0.3 + i * 0.05, kind: 'fade' });
+    c.text(40 + i * cw, 46, ch, { size: fs, weight: 700, cls: i === 0 ? 'mu' : 'tx', delay: 0.3 + i * 0.05, kind: 'fade' });
   });
   // Pixel heart on the left, message on the right.
   const heart = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'];
-  const ps = 17, msgW = 37 * 12, gap = 40, hx = Math.round((1280 - (7 * ps + gap + msgW)) / 2), hy = 92;
+  const ps = 17, msgW = 37 * 12, gap = 40, hx = Math.round((1280 - (7 * ps + gap + msgW)) / 2), hy = 80;
   heart.forEach((row, r) =>
     [...row].forEach((v, k) => {
       if (v !== '#') return;
@@ -172,10 +172,10 @@ export async function footer({ config }, theme) {
     })
   );
   const tx = hx + 7 * ps + gap;
-  c.text(tx, 124, 'Thanks for stopping by.', { size: 28, weight: 700, delay: 1.6, kind: 'slide' });
-  c.text(tx, 160, "Let's build something great together.", { size: 20, cls: 'mu', delay: 1.9, kind: 'slide' });
-  c.add(c.square(tx, 178, 10, 'l3', { delay: 2.3, rx: 2.5 }));
-  c.text(tx + 20, 188, 'Open to new opportunities', { size: 15, cls: 'mu', delay: 2.4, kind: 'slide' });
+  c.text(tx, 112, 'Thanks for stopping by.', { size: 28, weight: 700, delay: 1.6, kind: 'slide' });
+  c.text(tx, 148, "Let's build something great together.", { size: 20, cls: 'mu', delay: 1.9, kind: 'slide' });
+  c.add(c.square(tx, 166, 10, 'l3', { delay: 2.3, rx: 2.5 }));
+  c.text(tx + 20, 176, 'Open to new opportunities', { size: 15, cls: 'mu', delay: 2.4, kind: 'slide' });
   return c.toString();
 }
 
