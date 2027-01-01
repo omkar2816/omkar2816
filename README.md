@@ -6,12 +6,12 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" alt="Tech stack: Python, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, Express, FastAPI, Prisma, PostgreSQL, MongoDB, Supabase, Docker, n8n, Zapier" width="100%"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats: 574 commits, 0 pull requests, 0 issues, 0 stars, 13 repositories" width="49%"></picture>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats: 591 commits, 0 pull requests, 0 issues, 13 stars, 13 repositories" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Most used languages" width="49%"></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribution graph and streaks" width="100%"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/reach-dark.svg"><img src="profile/cards/reach-light.svg" alt="Followers: 13, total stars: 0" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/reach-dark.svg"><img src="profile/cards/reach-light.svg" alt="Followers: 13, total stars: 13" width="100%"></picture></p>
 
 <p align="center"><a href="https://github.com/omkar2816/DataLens-See-Explore-Understand"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-1-dark.svg"><img src="profile/cards/projects-1-light.svg" alt="DataLens-See-Explore-Understand: A data exploration app to see, explore and understand your data. (Go to repo)" width="50%"></picture></a><a href="https://github.com/omkar2816/AI-Interviewer-Major-Project"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-2-dark.svg"><img src="profile/cards/projects-2-light.svg" alt="AI-Interviewer-Major-Project: An AI-powered interview platform for practising and evaluating interviews. (Go to repo)" width="50%"></picture></a></p>
 
